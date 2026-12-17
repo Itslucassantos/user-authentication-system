@@ -1,0 +1,21 @@
+name: Notify Slack on PR updates
+
+on:
+  pull_request:
+    types: [opened, reopened, closed]
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    # Pull requests from forks get no secrets, so they are skipped.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Itslucassantos/customizable_github_action@v1
+        with:
+          slack-token: ${{ secrets.SLACK_API_TOKEN }}
+          slack-channel-id: ${{ vars.SLACK_CHANNEL_ID }}
